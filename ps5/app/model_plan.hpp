@@ -34,6 +34,8 @@ struct ModelInfo {
     uint32_t    swa_window      = 0;   // that window, in tokens
     uint32_t    n_ctx_train     = 0;
     uint32_t    n_expert        = 0;   // 0: dense
+    uint32_t    n_nextn         = 0;   // <arch>.nextn_predict_layers (MTP heads)
+    bool        has_mtp         = false;  // true when MTP tensors are present (verified in GGUF tensor dir)
     uint64_t    state_bytes     = 0;   // recurrent state, all layers (f32)
     double      bias_bytes      = 0;   // attention bias buffers, per context token and ubatch token
     uint32_t    n_embd          = 0;   // embedding_length: the width a projector must feed
@@ -104,6 +106,7 @@ struct Plan {
     bool        fits = false;
     bool        moe_stream  = false;  // oversized sparse MoE: stream cold experts via --moe-stream
     bool        stream_rows = false;  // stream large row-indexed PLE/embedding tables (LLAMA_STREAM_ROWS)
+    bool        mtp  = false;  // built-in NextN/MTP speculative decoding (--spec-type draft-mtp)
     uint32_t    ctx  = 0;
     uint32_t    ubatch = 0;
     uint32_t    moe_cache_mib = 0;    // GPU MoE LRU cache budget when moe_stream is true
