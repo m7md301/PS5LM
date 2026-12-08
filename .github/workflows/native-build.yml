@@ -72,6 +72,12 @@ jobs:
           git submodule update --init --depth 1
       - name: Build patched RADV and title, inspect ELF and FSELF
         run: scripts/test-native-build.sh
+      - name: Upload the PS5LM title build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps5lm-qwen4-autoplan
+          path: build/app-ps5/title/PPSA99575
+          if-no-files-found: error
       - name: State the full-build validation boundary
         if: always()
         run: |
